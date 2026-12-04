@@ -78,6 +78,7 @@
     "appxupload",
     "arobase",
     "asdict",
+    "authlib",
     "backoff",
     "badgemarkdownfile",
     "beautifulsoup",

@@ -518,9 +518,13 @@ class GithubDependentsInfo:
             content = await self.fetch_page(client, self.url_init, semaphore)
             soup = BeautifulSoup(content, "html.parser")
             for a in soup.find_all("a", href=True):
-                if a["href"].startswith(self.url_starts_with):
-                    package_id = a["href"].rsplit("=", 1)[1]
-                    package_name = a.find("span").text.strip()
+                href = a.get("href")
+                if isinstance(href, str) and href.startswith(self.url_starts_with):
+                    package_id = href.rsplit("=", 1)[1]
+                    package_span = a.find("span")
+                    if package_span is None:
+                        continue
+                    package_name = package_span.text.strip()
                     if "{{" in package_name:
                         continue
                     if self.debug is True:
