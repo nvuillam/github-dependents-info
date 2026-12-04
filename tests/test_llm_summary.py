@@ -95,8 +95,7 @@ def test_summary_reused_when_llm_call_fails(tmp_path, monkeypatch):
     async def acompletion(*args, **kwargs):
         raise RuntimeError("Insufficient credit balance")
 
-    fake_litellm = types.ModuleType("litellm")
-    fake_litellm.acompletion = acompletion
+    fake_litellm = types.SimpleNamespace(acompletion=acompletion)
     monkeypatch.setitem(sys.modules, "litellm", fake_litellm)
 
     markdown_file = tmp_path / "dependents.md"

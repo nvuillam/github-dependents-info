@@ -119,6 +119,10 @@ multi_line_output = 3
 indent = 4
 color_output = true
 
+[tool.ty.analysis]
+# MegaLinter runs ty without the project dependencies installed (like mypy ignore_missing_imports)
+allowed-unresolved-imports = ["bs4", "httpx", "numpy", "pandas", "rich.**", "typer", "typer.**"]
+
 [tool.mypy]
 # https://mypy.readthedocs.io/en/latest/config_file.html#using-a-pyproject-toml-file
 python_version = 3.9

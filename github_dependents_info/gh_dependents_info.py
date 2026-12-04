@@ -8,6 +8,7 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 import httpx
 import numpy as np
@@ -53,10 +54,10 @@ class GithubDependentsInfo:
         self.total_public_sum = 0
         self.total_private_sum = 0
         self.total_stars_sum = 0
-        self.packages = []
-        self.all_public_dependent_repos = []
-        self.badges = {}
-        self.result = {}
+        self.packages: list[dict[str, Any]] = []
+        self.all_public_dependent_repos: list[dict[str, Any]] = []
+        self.badges: dict[str, Any] = {}
+        self.result: dict[str, Any] = {}
         self.time_delay = options.get("time_delay", 0.1)
         self.http_retry_attempts = options.get("http_retry_attempts", 5)
         self.http_retry_initial_delay = options.get("http_retry_initial_delay", max(self.time_delay, 1.0))
@@ -307,7 +308,7 @@ class GithubDependentsInfo:
         if not self.llm_summary:
             return
         try:
-            self.csv_directory.mkdir(parents=False, exist_ok=True)
+            cache_path.parent.mkdir(parents=False, exist_ok=True)
             payload = {
                 "repo": self.repo,
                 "model": self.llm_model_used or self.llm_model,
@@ -1094,7 +1095,7 @@ class GithubDependentsInfo:
             pages_content += additional_pages
 
         # Process all pages
-        result = []
+        result: list[dict[str, Any]] = []
 
         for page_content in pages_content:
             if isinstance(page_content, Exception):
