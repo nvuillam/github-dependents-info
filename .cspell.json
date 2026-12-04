@@ -87,6 +87,7 @@
     "buildx",
     "builtins",
     "cachefile",
+    "capsys",
     "celerybeat",
     "certifi",
     "checkin",
