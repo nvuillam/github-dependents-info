@@ -29,6 +29,10 @@ classifiers = [
 ]
 dynamic = ["dependencies"]
 
+[project.optional-dependencies]
+# AI usage summary: pip install "github-dependents-info[llm]" (always installed in the Docker image / GitHub Action)
+llm = ["litellm>=1.112.1,<2.0 ; python_version < '3.16'"]
+
 [project.urls]
 Homepage = "https://github.com/nvuillam/github-dependents-info"
 Repository = "https://github.com/nvuillam/github-dependents-info"

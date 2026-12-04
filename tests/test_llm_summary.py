@@ -132,3 +132,40 @@ def test_no_summary_and_nothing_to_reuse(tmp_path, monkeypatch):
     asyncio.run(gh.maybe_generate_llm_summary())
     assert gh.llm_summary is None
     assert gh.llm_summary_reused is False
+
+
+def test_summary_reused_when_litellm_not_installed(tmp_path, monkeypatch, capsys):
+    """litellm missing (extra `llm` not installed): explain how to install it and keep the previous summary"""
+    remove_llm_api_keys(monkeypatch)
+    monkeypatch.setenv("GEMINI_API_KEY", "fake-key")
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    # A None entry in sys.modules makes `import litellm` raise ImportError
+    monkeypatch.setitem(sys.modules, "litellm", None)
+
+    markdown_file = tmp_path / "dependents.md"
+    markdown_file.write_text(build_markdown_with_summary(PREVIOUS_SUMMARY), encoding="utf-8")
+
+    gh = GithubDependentsInfo("nvuillam/demo", markdown_file=str(markdown_file))
+    asyncio.run(gh.maybe_generate_llm_summary())
+
+    assert gh.llm_summary_error is not None
+    assert "github-dependents-info[llm]" in gh.llm_summary_error
+    assert gh.llm_summary == PREVIOUS_SUMMARY
+    assert gh.llm_summary_reused is True
+    captured = capsys.readouterr()
+    assert "::warning title=github-dependents-info AI summary::litellm is not installed" in captured.err
+    assert "::warning" not in captured.out
+
+
+def test_no_annotation_outside_github_actions(tmp_path, monkeypatch, capsys):
+    remove_llm_api_keys(monkeypatch)
+    monkeypatch.setenv("GEMINI_API_KEY", "fake-key")
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.setitem(sys.modules, "litellm", None)
+
+    gh = GithubDependentsInfo("nvuillam/demo", markdown_file=str(tmp_path / "unknown.md"))
+    asyncio.run(gh.maybe_generate_llm_summary())
+
+    assert gh.llm_summary_error is not None
+    assert "github-dependents-info[llm]" in gh.llm_summary_error
+    assert "::warning" not in capsys.readouterr().err

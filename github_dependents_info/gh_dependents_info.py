@@ -5,6 +5,7 @@ import logging
 import math
 import os
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -398,7 +399,16 @@ class GithubDependentsInfo:
 
         try:
             from litellm import acompletion  # type: ignore
+        except ImportError:
+            self.llm_summary_error = (
+                "litellm is not installed: install it with pip install "
+                '"github-dependents-info[llm]" to generate the AI usage summary'
+            )
+            self._warn_llm_summary_failure(self.llm_summary_error)
+            self.reuse_previous_llm_summary(self.llm_summary_error)
+            return
 
+        try:
             response = await acompletion(
                 model=model,
                 messages=[
@@ -421,13 +431,26 @@ class GithubDependentsInfo:
                 self.reuse_previous_llm_summary(self.llm_summary_error)
         except Exception as exc:  # noqa: BLE001 - any provider error must not break the run
             self.llm_summary_error = str(exc)
-            logger.warning("Failed to generate LLM summary: %s", exc)
+            self._warn_llm_summary_failure(f"Failed to generate LLM summary: {exc}")
             self.reuse_previous_llm_summary(str(exc))
         finally:
             # LiteLLM can keep async clients around. Ensure they're closed before
             # asyncio.run() tears down the event loop to avoid:
             # RuntimeWarning: coroutine 'close_litellm_async_clients' was never awaited
             await self._maybe_close_litellm_async_clients()
+
+    @staticmethod
+    def _warn_llm_summary_failure(message: str) -> None:
+        """Log why the AI summary could not be generated.
+
+        In GitHub Actions, also emit a warning annotation so the failure is
+        visible on the workflow run summary instead of only in the job logs.
+        Written to stderr to keep stdout clean for --json output.
+        """
+        logger.warning("%s", message)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            annotation = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print(f"::warning title=github-dependents-info AI summary::{annotation}", file=sys.stderr)
 
     async def _maybe_close_litellm_async_clients(self) -> None:
         """Best-effort cleanup for LiteLLM async clients."""

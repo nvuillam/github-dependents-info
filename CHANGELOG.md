@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Beta
 
+- Fix AI usage summary never generated since v3.1.0 (`No module named 'litellm'`): `litellm` had been dropped from the dependencies
+  - New `llm` extra: `pip install "github-dependents-info[llm]"`
+  - The Docker image (used by the GitHub Action) installs the `llm` extra, from the released sources instead of the latest PyPI version
+  - When `litellm` is not installed, the warning explains how to install it, and a warning annotation is displayed on the GitHub Actions run summary when the summary can not be generated
+
 ## [4.1.0] 2026-10-31
 
 - GitHub Action: add `no-pagination` input as an alias of `pagination: "false"`, and document all action inputs in README ([#1259](https://github.com/nvuillam/github-dependents-info/issues/1259))
