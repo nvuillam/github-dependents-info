@@ -1,3 +1,5 @@
+from typing import Any
+
 import asyncio
 import inspect
 import json
@@ -8,7 +10,6 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
-from typing import Any
 
 import httpx
 import numpy as np
