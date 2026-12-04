@@ -1,3 +1,5 @@
+from typing import Any
+
 import asyncio
 import inspect
 import json
@@ -5,6 +7,7 @@ import logging
 import math
 import os
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -52,10 +55,10 @@ class GithubDependentsInfo:
         self.total_public_sum = 0
         self.total_private_sum = 0
         self.total_stars_sum = 0
-        self.packages = []
-        self.all_public_dependent_repos = []
-        self.badges = {}
-        self.result = {}
+        self.packages: list[dict[str, Any]] = []
+        self.all_public_dependent_repos: list[dict[str, Any]] = []
+        self.badges: dict[str, Any] = {}
+        self.result: dict[str, Any] = {}
         self.time_delay = options.get("time_delay", 0.1)
         self.http_retry_attempts = options.get("http_retry_attempts", 5)
         self.http_retry_initial_delay = options.get("http_retry_initial_delay", max(self.time_delay, 1.0))
@@ -306,7 +309,7 @@ class GithubDependentsInfo:
         if not self.llm_summary:
             return
         try:
-            self.csv_directory.mkdir(parents=False, exist_ok=True)
+            cache_path.parent.mkdir(parents=False, exist_ok=True)
             payload = {
                 "repo": self.repo,
                 "model": self.llm_model_used or self.llm_model,
@@ -398,7 +401,16 @@ class GithubDependentsInfo:
 
         try:
             from litellm import acompletion  # type: ignore
+        except ImportError:
+            self.llm_summary_error = (
+                "litellm is not installed: install it with pip install "
+                '"github-dependents-info[llm]" to generate the AI usage summary'
+            )
+            self._warn_llm_summary_failure(self.llm_summary_error)
+            self.reuse_previous_llm_summary(self.llm_summary_error)
+            return
 
+        try:
             response = await acompletion(
                 model=model,
                 messages=[
@@ -421,13 +433,26 @@ class GithubDependentsInfo:
                 self.reuse_previous_llm_summary(self.llm_summary_error)
         except Exception as exc:  # noqa: BLE001 - any provider error must not break the run
             self.llm_summary_error = str(exc)
-            logger.warning("Failed to generate LLM summary: %s", exc)
+            self._warn_llm_summary_failure(f"Failed to generate LLM summary: {exc}")
             self.reuse_previous_llm_summary(str(exc))
         finally:
             # LiteLLM can keep async clients around. Ensure they're closed before
             # asyncio.run() tears down the event loop to avoid:
             # RuntimeWarning: coroutine 'close_litellm_async_clients' was never awaited
             await self._maybe_close_litellm_async_clients()
+
+    @staticmethod
+    def _warn_llm_summary_failure(message: str) -> None:
+        """Log why the AI summary could not be generated.
+
+        In GitHub Actions, also emit a warning annotation so the failure is
+        visible on the workflow run summary instead of only in the job logs.
+        Written to stderr to keep stdout clean for --json output.
+        """
+        logger.warning("%s", message)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            annotation = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print(f"::warning title=github-dependents-info AI summary::{annotation}", file=sys.stderr)
 
     async def _maybe_close_litellm_async_clients(self) -> None:
         """Best-effort cleanup for LiteLLM async clients."""
@@ -494,9 +519,13 @@ class GithubDependentsInfo:
             content = await self.fetch_page(client, self.url_init, semaphore)
             soup = BeautifulSoup(content, "html.parser")
             for a in soup.find_all("a", href=True):
-                if a["href"].startswith(self.url_starts_with):
-                    package_id = a["href"].rsplit("=", 1)[1]
-                    package_name = a.find("span").text.strip()
+                href = a.get("href")
+                if isinstance(href, str) and href.startswith(self.url_starts_with):
+                    package_id = href.rsplit("=", 1)[1]
+                    package_span = a.find("span")
+                    if package_span is None:
+                        continue
+                    package_name = package_span.text.strip()
                     if "{{" in package_name:
                         continue
                     if self.debug is True:
@@ -1071,7 +1100,7 @@ class GithubDependentsInfo:
             pages_content += additional_pages
 
         # Process all pages
-        result = []
+        result: list[dict[str, Any]] = []
 
         for page_content in pages_content:
             if isinstance(page_content, Exception):

@@ -58,3 +58,22 @@ jobs:
       - name: Run tests
         run: |
           make test
+
+  # Build the GitHub Action Docker image and check the AI summary dependency is installed
+  docker:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build Docker image
+        run: docker build -t github-dependents-info:ci .
+
+      - name: Check litellm is installed in the Docker image
+        run: docker run --rm --entrypoint python github-dependents-info:ci -c "from litellm import acompletion; print('litellm OK')"
+
+      - name: Check the CLI runs in the Docker image
+        run: docker run --rm github-dependents-info:ci --help

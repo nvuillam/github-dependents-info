@@ -322,6 +322,12 @@ _________________
 
 If an LLM API key is detected in the environment (for example `OPENAI_API_KEY`), the tool will call a lightweight model (via `litellm`) to generate a short **usage summary** and include it in the generated markdown.
 
+`litellm` is an optional dependency: install it with the `llm` extra (it is already included in the Docker image and the GitHub Action).
+
+```bash
+pip install -U "github-dependents-info[llm]"
+```
+
 ![](docs/ai-summary.png)
 
 - Supported provider env vars (most common):

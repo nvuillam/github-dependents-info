@@ -2,7 +2,11 @@ FROM python:3.12.3-alpine3.18
 WORKDIR /
 ARG GITHUB_DEPENDENTS_INFO_VERSION=latest
 
-RUN pip install --no-cache-dir github-dependents-info
+# Install the checked-out sources (not the latest PyPI version), with the `llm` extra
+# so the GitHub Action can generate the AI usage summary
+COPY pyproject.toml README.md LICENSE /tmp/src/
+COPY github_dependents_info /tmp/src/github_dependents_info
+RUN pip install --no-cache-dir "/tmp/src[llm]" && rm -rf /tmp/src
 
 LABEL maintainer="Nicolas Vuillamy <nicolas.vuillamy@gmail.com>" \
       org.opencontainers.image.created=$BUILD_DATE \
