@@ -6,12 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Beta
 
+## [4.2.0] 2026-12-04
+
 - Fix AI usage summary never generated since v3.1.0 (`No module named 'litellm'`): `litellm` had been dropped from the dependencies
   - New `llm` extra: `pip install "github-dependents-info[llm]"`
   - The Docker image (used by the GitHub Action) installs the `llm` extra, from the released sources instead of the latest PyPI version
   - When `litellm` is not installed, the warning explains how to install it, and a warning annotation is displayed on the GitHub Actions run summary when the summary can not be generated
 - Security: upgrade `soupsieve` to 4.1.4 (CVE-2026-126190, CVE-2026-126191, CVE-2026-126193) and `authlib` (dev) to 1.9.11
   - Python `>=3.11.5` is now required (was `>=3.11`), as fixed `soupsieve` versions do not support Python 3.11.0 to 3.11.4
+- Upgrade dependencies
 
 ## [4.1.0] 2026-10-31
 
