@@ -48,7 +48,7 @@ typer = ">=0.29.2,<0.30"
 rich = ">=15,<15.1"
 beautifulsoup4 = "4.15.0"
 pandas = ">=3.1,<3.2"
-httpx = "^0.28.1"
+httpx = "^0.29.0"
 idna = ">=3.20"
 soupsieve = ">=4.1.4" # security floor (CVE-2026-126190, CVE-2026-126191, CVE-2026-126193), pulled by beautifulsoup4 - requires Python >=3.11.5
 
