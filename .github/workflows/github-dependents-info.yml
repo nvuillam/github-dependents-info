@@ -37,7 +37,7 @@ jobs:
 
       # Collect data & generate markdown
       - name: GitHub Dependents Info
-        uses: nvuillam/github-dependents-info@8d7cf0dc1462923a425e7b8e0feb201467416abe # main # zizmor: ignore[ref-version-mismatch]
+        uses: nvuillam/github-dependents-info@63df38c160a3a076100c4505495ef9dc8b20feba # main # zizmor: ignore[ref-version-mismatch]
         # See documentation for variables details: https://github.com/nvuillam/github-dependents-info?tab=readme-ov-file#%EF%B8%8F-usage
         with:
           repo: ${{ github.repository }}
