@@ -203,7 +203,7 @@ class GithubDependentsInfo:
         candidates: list[tuple[str, str, str]] = [
             ("openai", "gpt-5-mini", "OPENAI_API_KEY"),
             ("azure_openai", "gpt-5-mini", "AZURE_OPENAI_API_KEY"),
-            ("anthropic", "claude-3-5-haiku-latest", "ANTHROPIC_API_KEY"),
+            ("anthropic", "claude-haiku-5-5", "ANTHROPIC_API_KEY"),
             ("gemini", "gemini-3-flash-preview", "GEMINI_API_KEY"),
             ("google", "gemini-3-flash-preview", "GOOGLE_API_KEY"),
             ("mistral", "mistral-small-latest", "MISTRAL_API_KEY"),
@@ -418,7 +418,6 @@ class GithubDependentsInfo:
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt},
                 ],
-                temperature=0.2,
                 timeout=self.llm_timeout,
             )
 
