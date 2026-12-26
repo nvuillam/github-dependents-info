@@ -199,17 +199,18 @@ class GithubDependentsInfo:
 
     def _detect_llm_provider(self) -> dict | None:
         """Detect which provider API key is present and propose a lightweight default model."""
+        # Model before variable name: secret scanners read `"XXX_API_KEY", "value"` as a hardcoded key
         candidates: list[tuple[str, str, str]] = [
-            ("openai", "OPENAI_API_KEY", "gpt-5-mini"),
-            ("azure_openai", "AZURE_OPENAI_API_KEY", "gpt-5-mini"),
-            ("anthropic", "ANTHROPIC_API_KEY", "claude-3-5-haiku-latest"),
-            ("gemini", "GEMINI_API_KEY", "gemini-3-flash-preview"),
-            ("google", "GOOGLE_API_KEY", "gemini-3-flash-preview"),
-            ("mistral", "MISTRAL_API_KEY", "mistral-small-latest"),
-            ("cohere", "COHERE_API_KEY", "command-r"),
-            ("groq", "GROQ_API_KEY", "groq/llama-3.1-8b-instant"),
+            ("openai", "gpt-5-mini", "OPENAI_API_KEY"),
+            ("azure_openai", "gpt-5-mini", "AZURE_OPENAI_API_KEY"),
+            ("anthropic", "claude-haiku-5-5", "ANTHROPIC_API_KEY"),
+            ("gemini", "gemini-3-flash-preview", "GEMINI_API_KEY"),
+            ("google", "gemini-3-flash-preview", "GOOGLE_API_KEY"),
+            ("mistral", "mistral-small-latest", "MISTRAL_API_KEY"),
+            ("cohere", "command-r", "COHERE_API_KEY"),
+            ("groq", "groq/llama-3.1-8b-instant", "GROQ_API_KEY"),
         ]
-        for provider, env_var, default_model in candidates:
+        for provider, default_model, env_var in candidates:
             if os.getenv(env_var):
                 return {"provider": provider, "env_var": env_var, "default_model": default_model}
         return None
@@ -417,7 +418,6 @@ class GithubDependentsInfo:
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt},
                 ],
-                temperature=0.2,
                 timeout=self.llm_timeout,
             )
 
