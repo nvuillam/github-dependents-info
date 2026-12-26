@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## Beta
 
 - AI usage summary with `ANTHROPIC_API_KEY`: use `claude-haiku-5-5` by default, as `claude-3-5-haiku-latest` is retired and its requests fail. The `temperature` is no longer sent, as recent models refuse it
+- AI usage summary: replace the other default models that are retired: `gpt-6-luna` with `OPENAI_API_KEY`, `command-r-08-2024` with `COHERE_API_KEY`, `groq/openai/gpt-oss-20b` with `GROQ_API_KEY`
 
 ## [4.2.0] 2026-12-04
 

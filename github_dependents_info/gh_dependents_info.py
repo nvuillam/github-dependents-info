@@ -201,14 +201,14 @@ class GithubDependentsInfo:
         """Detect which provider API key is present and propose a lightweight default model."""
         # Model before variable name: secret scanners read `"XXX_API_KEY", "value"` as a hardcoded key
         candidates: list[tuple[str, str, str]] = [
-            ("openai", "gpt-5-mini", "OPENAI_API_KEY"),
+            ("openai", "gpt-6-luna", "OPENAI_API_KEY"),
             ("azure_openai", "gpt-5-mini", "AZURE_OPENAI_API_KEY"),
             ("anthropic", "claude-haiku-5-5", "ANTHROPIC_API_KEY"),
             ("gemini", "gemini-3-flash-preview", "GEMINI_API_KEY"),
             ("google", "gemini-3-flash-preview", "GOOGLE_API_KEY"),
             ("mistral", "mistral-small-latest", "MISTRAL_API_KEY"),
-            ("cohere", "command-r", "COHERE_API_KEY"),
-            ("groq", "groq/llama-3.1-8b-instant", "GROQ_API_KEY"),
+            ("cohere", "command-r-08-2024", "COHERE_API_KEY"),
+            ("groq", "groq/openai/gpt-oss-20b", "GROQ_API_KEY"),
         ]
         for provider, default_model, env_var in candidates:
             if os.getenv(env_var):
