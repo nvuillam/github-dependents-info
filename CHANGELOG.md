@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Beta
 
+- AI usage summary with `ANTHROPIC_API_KEY`: use `claude-haiku-5-5` by default, as `claude-3-5-haiku-latest` is retired and its requests fail. The `temperature` is no longer sent, as recent models refuse it
+
 ## [4.2.0] 2026-12-04
 
 - Fix AI usage summary never generated since v3.1.0 (`No module named 'litellm'`): `litellm` had been dropped from the dependencies
