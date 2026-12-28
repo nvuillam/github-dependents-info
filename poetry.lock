@@ -1386,14 +1386,14 @@ reference = "safety"
 
 [[package]]
 name = "filelock"
-version = "4.5.3"
+version = "4.6.0"
 description = "A platform independent file lock."
 optional = false
 python-versions = ">=3.11"
 groups = ["main", "dev"]
 files = [
-    {file = "filelock-4.5.3-py3-none-any.whl", hash = "sha256:06886998a31a109eba424856c325ba935bc3a3d4c78e902b64a0179780f33ea9"},
-    {file = "filelock-4.5.3.tar.gz", hash = "sha256:d61a1ef06e7eb38e07eff592fc365bbb57e1811fc3f916cd571518a1f2743f60"},
+    {file = "filelock-4.6.0-py3-none-any.whl", hash = "sha256:3ace890db0e3a1ac9491681fc86467f5f48cef4c90ffb82a2692aedd52f6fb15"},
+    {file = "filelock-4.6.0.tar.gz", hash = "sha256:2551a23c23cc31420d022ffcbba97c6fc6999a1abb40a2ddeda38a72b91028c5"},
 ]
 markers = {main = "python_version < \"3.16\" and extra == \"llm\""}
 
@@ -5100,14 +5100,14 @@ reference = "safety"
 
 [[package]]
 name = "virtualenv"
-version = "21.17.5"
+version = "21.18.0"
 description = "Virtual Python Environment builder"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "virtualenv-21.17.5-py3-none-any.whl", hash = "sha256:29b636fa839139eaf473a5cbb6ef4459af1ed8bb9b4b0be5dcc337f42a3073a6"},
-    {file = "virtualenv-21.17.5.tar.gz", hash = "sha256:b72bad7321b6ef64c933d54c6249b6f1b33b5e69739a70426046f01dcc102622"},
+    {file = "virtualenv-21.18.0-py3-none-any.whl", hash = "sha256:dad2b34e1d991b7dbff765a082fba8aa3e680ef061c2d34ef30520f71ccd333e"},
+    {file = "virtualenv-21.18.0.tar.gz", hash = "sha256:7ec29cfa141b0da1bf394a36a43b6ddecd9e479a60ea133881d4ffd8306968a4"},
 ]
 
 [package.dependencies]
@@ -5115,7 +5115,7 @@ distlib = ">=0.4.3,<1"
 filelock = ">=3.24.2,<5"
 packaging = ">=26.3"
 platformdirs = ">=4.4,<5"
-python-discovery = ">=1.6.1"
+python-discovery = ">=1.9.2"
 
 [package.source]
 type = "legacy"
