@@ -39,7 +39,7 @@ This skill can run after `/design` OR standalone (e.g. user says `/implement add
 
 - The badge marker strings `<!-- gh-dependents-info-used-by-start -->` and `<!-- gh-dependents-info-used-by-end -->`.
 - The `packages_<repo>.csv` / `dependents_<name>.csv` filename patterns under `csv_directory` — downstream users may script against them.
-- The pinned `image: docker://nvuillam/github-dependents-info:vX.Y.Z` in `action.yml` — that moves at release time, not feature work.
+- The pinned `image: docker://ghcr.io/nvuillam/github-dependents-info:vX.Y.Z` in `action.yml` — that moves at release time, not feature work.
 - `requirements.txt` directly — it's regenerated from `poetry.lock` by `make install`.
 
 ## When you hit a problem
