@@ -76,7 +76,7 @@ make release-version VERSION=patch   # or minor / major / explicit like 1.7.0
 git push --follow-tags               # tag push triggers .github/workflows/release.yml
 ```
 
-The tag push triggers the release workflow. The `action.yml` pins `image: docker://nvuillam/github-dependents-info:vX.Y.Z` — when bumping a major/minor that changes the action contract, that image tag must be updated in lockstep.
+The tag push triggers the release workflow. The `action.yml` pins `image: docker://ghcr.io/nvuillam/github-dependents-info:vX.Y.Z` — when bumping a major/minor that changes the action contract, that image tag must be updated in lockstep.
 
 ## Conventions worth knowing
 
